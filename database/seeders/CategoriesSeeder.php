@@ -12,6 +12,23 @@ class CategoriesSeeder extends Seeder
      */
     public function run(): void
     {
-        categories::factory()->count(10)->create();
+        $names = [
+            'Novela',
+            'Cuento',
+            'Poesía',
+            'Ensayo',
+            'Historia',
+            'Ciencia ficción',
+            'Biografía',
+            'Fantasía',
+            'Misterio',
+            'Infantil',
+            'Teatro',
+            'Crónica',
+        ];
+
+        foreach ($names as $name) {
+            categories::query()->firstOrCreate(['name' => $name]);
+        }
     }
 }

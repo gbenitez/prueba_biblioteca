@@ -34,9 +34,14 @@ class BookController extends Controller
             return response()->json($books);
         }
 
+        $editing = $request->filled('editar')
+            ? books::query()->find($request->integer('editar'))
+            : null;
+
         return view('lista', [
             'books' => $books,
             'categories' => categories::query()->orderBy('name')->get(),
+            'editing' => $editing,
         ]);
     }
 

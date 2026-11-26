@@ -18,29 +18,50 @@
     </ul>
   @endif
 
-  <form id="form-libro" method="POST" action="{{ route('books.store') }}" data-solo-boton class="mb-10 grid max-w-xl gap-3">
+  <form id="form-libro" method="POST" action="{{ $editing ? route('books.update', $editing) : route('books.store') }}" data-solo-boton class="mb-10 grid max-w-xl gap-3">
     @csrf
+    @if ($editing)
+      @method('PUT')
+    @endif
     <label for="title">Título</label>
-    <input id="title" name="title" type="text" value="{{ old('title') }}" required maxlength="255" class="rounded-lg border border-zinc-300 px-3 py-2">
+    <input id="title" name="title" type="text" value="{{ old('title', $editing->title ?? '') }}" required maxlength="255" class="rounded-lg border border-zinc-300 px-3 py-2">
 
     <label for="author">Autor</label>
-    <input id="author" name="author" type="text" value="{{ old('author') }}" required maxlength="255" class="rounded-lg border border-zinc-300 px-3 py-2">
+    <input id="author" name="author" type="text" value="{{ old('author', $editing->author ?? '') }}" required maxlength="255" class="rounded-lg border border-zinc-300 px-3 py-2">
 
     <label for="description">Descripción</label>
-    <textarea id="description" name="description" maxlength="255" class="rounded-lg border border-zinc-300 px-3 py-2">{{ old('description') }}</textarea>
+    <textarea id="description" name="description" maxlength="255" class="rounded-lg border border-zinc-300 px-3 py-2">{{ old('description', $editing->description ?? '') }}</textarea>
 
     <label for="published_year">Año</label>
-    <input id="published_year"  name="published_year" type="number" value="{{ old('published_year') }}" required maxlength="255" class="rounded-lg border border-zinc-300 px-3 py-2">
+    <input id="published_year"  name="published_year" type="number" value="{{ old('published_year', $editing->published_year ?? '') }}" required maxlength="255" class="rounded-lg border border-zinc-300 px-3 py-2">
 
     <label for="category_id">Categoría</label>
     <select id="category_id" name="category_id" required class="rounded-lg border border-zinc-300 px-3 py-2">
       <option value="">Selecciona una categoría</option>
       @foreach ($categories as $category)
-        <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>{{ $category->name }}</option>
+        <option value="{{ $category->id }}" @selected(old('category_id', $editing->category_id ?? null) == $category->id)>{{ $category->name }}</option>
       @endforeach
     </select>
 
-    <button type="submit" class="w-fit rounded-full bg-zinc-900 px-5 py-2 font-semibold text-white">Agregar libro</button>
+    <div class="flex items-center gap-4">
+      <button type="submit" class="w-fit rounded-full bg-zinc-900 px-5 py-2 font-semibold text-white">{{ $editing ? 'Guardar cambios' : 'Agregar libro' }}</button>
+      @if ($editing)
+        <a href="{{ route('books.index', request()->only('category')) }}" class="text-sm font-semibold underline">Cancelar</a>
+      @endif
+    </div>
+  </form>
+
+  <form method="GET" action="{{ route('books.index') }}" class="mb-6 flex flex-wrap items-end gap-3">
+    <div class="grid gap-2">
+      <label for="filtro-categoria">Filtrar por categoría</label>
+      <select id="filtro-categoria" name="category" class="rounded-lg border border-zinc-300 px-3 py-2">
+        <option value="">Todas</option>
+        @foreach ($categories as $category)
+          <option value="{{ $category->id }}" @selected((string) request('category') === (string) $category->id)>{{ $category->name }}</option>
+        @endforeach
+      </select>
+    </div>
+    <button type="submit" class="w-fit rounded-full bg-zinc-900 px-5 py-2 font-semibold text-white">Filtrar</button>
   </form>
 
   <div class="overflow-x-auto rounded-xl border border-zinc-200">
@@ -64,11 +85,14 @@
             <td class="px-4 py-3">{{ $book->published_year }}</td>
             <td class="px-4 py-3">{{ $book->category->name ?? 'Sin categoría' }}</td>
             <td class="px-4 py-3">
-              <form method="POST" action="{{ route('books.destroy', $book->id) }}">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="font-semibold text-red-700">Eliminar</button>
-              </form>
+              <div class="flex items-center gap-3">
+                <a href="{{ route('books.index', array_filter(['editar' => $book->id, 'category' => request('category')])) }}" class="font-semibold underline">Editar</a>
+                <form method="POST" action="{{ route('books.destroy', $book->id) }}">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="font-semibold text-red-700">Eliminar</button>
+                </form>
+              </div>
             </td>
           </tr>
         @empty

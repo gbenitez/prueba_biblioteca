@@ -1,5 +1,5 @@
-# Wallet API API REST en Laravel para transferencias entre cuentas, con transacciones y bloqueo pesimista. 
-## Requisitos- PHP 8.2+ con extensión bcmath- Composer 2- MySQL 8 
+# Wallet API API REST en Laravel para Manager de una Bliblioteca. 
+## Requisitos- PHP 8.2+ Composer 2- MySQL 8 
 ## Instalación    
 git clone 'git@github.com:gbenitez/prueba_biblioteca.git'   
 cd prueba_biblioteca    
@@ -23,8 +23,8 @@ php artisan test
 ## Endpoints 
 | Método | Ruta | Descripción | 
 |---|---|---| 
-| GET | /api/accounts/{id} | Cuenta y saldo | 
-| GET | /api/accounts/{id}/transfers | Historial paginado | 
+| GET | / | Agregar y listas de libros  | 
+| GET | /categories | lista de categorias | 
 | POST | /api/transfers | Crear transferencia | 
 
 Ejemplo:    

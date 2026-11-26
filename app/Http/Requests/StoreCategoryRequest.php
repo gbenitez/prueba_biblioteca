@@ -17,7 +17,7 @@ class StoreCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255', 'unique:categories,name'],
         ];
     }
 
@@ -29,6 +29,7 @@ class StoreCategoryRequest extends FormRequest
         return [
             'name.required' => 'El nombre de la categoría es obligatorio.',
             'name.max' => 'El nombre no puede superar los 255 caracteres.',
+            'name.unique' => 'Ya existe una categoría con ese nombre.',
         ];
     }
 }

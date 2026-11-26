@@ -20,7 +20,7 @@ class UpdateBookRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'author' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:255'],
-            'published_year' => ['required', 'integer', 'min:1900', 'max:2026'],
+            'published_year' => ['required', 'integer', 'min:1000', 'max:'.date('Y')],
             'category_id' => ['required', 'integer', 'exists:categories,id'],
         ];
     }
