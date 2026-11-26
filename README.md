@@ -6,12 +6,12 @@ cd prueba_biblioteca
 composer install    
 cp .env.example .env    
 
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=biblioteca_app
-DB_USERNAME=root
-DB_PASSWORD=
+DB_CONNECTION=mysql  
+DB_HOST=127.0.0.1  
+DB_PORT=3306  
+DB_DATABASE=biblioteca_app 
+DB_USERNAME=root  
+DB_PASSWORD= 
 
 php artisan key:generate    
 # configurar DB_* en .env    
@@ -23,21 +23,5 @@ php artisan test
 ## Endpoints 
 | Método | Ruta | Descripción | 
 |---|---|---| 
-| GET | / | Agregar y listas de libros  | 
+| GET | /books | Agregar y listas de libros  | 
 | GET | /categories | lista de categorias | 
-| POST | /api/transfers | Crear transferencia | 
-
-Ejemplo:    
-curl -X POST http://127.0.0.1:8000/api/transfers \      
--H "Accept: application/json" -H "Content-Type: application/json" \      
--d '{"from_account_id":1,"to_account_id":2,"amount":25000}' 
-
-## Decisiones técnicas
-- Montos en decimal(15,2) y operaciones con bcmath para no perder centavos.
-- DB::transaction + lockForUpdate para evitar saldos negativos en peticiones simultáneas.
-- Bloqueo de cuentas en orden de id para evitar deadlocks.
-- Las transferencias fallidas se registran fuera de la transacción para que el rollback no las borre.
-- Lógica de negocio en TransferService; 
-controladores delgados; Form Requests y API Resources. 
-## Supuestos
-- (anota aquí lo que decidiste ante ambigüedades del enunciado)
