@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\categories;
 use Illuminate\Database\Seeder;
 
 class CategoriesSeeder extends Seeder
@@ -12,6 +12,6 @@ class CategoriesSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        categories::factory()->count(10)->create();
     }
 }
