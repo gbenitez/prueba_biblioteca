@@ -1,4 +1,4 @@
-# Wallet API API REST en Laravel para Manager de una Bliblioteca. 
+# Laravel para Manager de una Bliblioteca. 
 ## Requisitos- PHP 8.2+ Composer 2- MySQL 8 
 ## Instalación    
 git clone 'git@github.com:gbenitez/prueba_biblioteca.git'   
